@@ -1,0 +1,5 @@
+# Versions utilisees pendant le TIPE (Anaconda / Spyder)
+numpy==1.26.4
+opencv-python==4.8.1.78
+matplotlib>=3.7
+Pillow>=10.0

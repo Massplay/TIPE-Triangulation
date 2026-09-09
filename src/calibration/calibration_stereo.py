@@ -151,7 +151,6 @@ def calibration(objpoints, imgpoints1, imgpoints5, frameSize, gray1, gray5,img1,
     cv_file.release()
     
     ############## UNDISTORTION #####################################################
-    '''
     img = cv.imread('C:/Users/maceo/Documents/Coffre/CPGE/TIPE/Calibration/DATA/CamL-1913001/Capture_rognee (13).png')
     h,  w = img.shape[:2]
     newCameraMatrix1, roi = cv.getOptimalNewCameraMatrix(cameraMatrix1, dist1, (w,h), 1, (w,h))
@@ -175,7 +174,6 @@ def calibration(objpoints, imgpoints1, imgpoints5, frameSize, gray1, gray5,img1,
         error = cv.norm(imgpoints1[i], imgpoints, cv.NORM_L2)/len(imgpoints1)
         mean_error += error
     total_error = mean_error/len(objpoints)
-    '''
     print('coeff de distorsion de la caméra 1 est de ', dist1)
     print('\ncoeff de distorsion de la camera 5 est de ', dist5)
     print('\nNew_Matrice de Camera1 :', newCameraMatrix1)
@@ -187,7 +185,7 @@ def calibration(objpoints, imgpoints1, imgpoints5, frameSize, gray1, gray5,img1,
     print('\nmatrice de rotation: ', rot)
     print('\nmatrice de translation : ', trans)
     print('\nmatrice essentielle :', essentialMatrix)
-    #print('\nerreur totale : ', total_error)
+    print('\nerreur totale : ', total_error)
     
     return projMatrix1, projMatrix5, rot, trans, newCameraMatrix1, newCameraMatrix5, dist1, dist5
 
@@ -225,21 +223,20 @@ def listes_to_coord(liste_x_mass, liste_y_mass, liste_x_math, liste_y_math):
 #------------------------------------------------------------------------------------------------------
 
 imgpoints1, imgpoints5, objpoints, img1, img5, gray1, gray5 = acquerir_pts((8,13), 7, 
-                                                             'C:/Users/maceo/Documents/Coffre/CPGE/TIPE/Calibration/DATA/Cam_MaceoJuin/*.jpg', 
-                                                             'C:/Users/maceo/Documents/Coffre/CPGE/TIPE/Calibration/DATA/Cam_MathisJuin/*.jpg')
+                                                             'C:/Users/maceo/Documents/Coffre/CPGE/TIPE/Calibration/DATA/CAMMass/*.jpg', 
+                                                             'C:/Users/maceo/Documents/Coffre/CPGE/TIPE/Calibration/DATA/CAMMath/*.jpg')
 projMatrice1, projMatrice5, rot , trans, newCameraMatrix1, newCameraMatrix5, dist1, dist5 = calibration(objpoints, imgpoints1, imgpoints5, (4032,2268), gray1, gray5, img1, img5)   
 
-print('projMatrice1', projMatrice1)
-print('projMatrice5', projMatrice5)
+
 ################################
 ## Passage de pts 2D en pt 3D ##
 ###############################
 
 # verifier que les listes sont de la bonne taille !
-liste_x_mass, liste_y_mass, liste_x_math, liste_y_math = verifier_taille_listes([1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1700, 1820, 1729, 1485, 1272, 1111, 1008, 891, 814, 746, 664, 655],
-                                                                                [900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 900, 822, 762, 763, 771, 778, 767, 750, 734, 706, 688, 677],
-                                                                                [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 154, 370, 564, 714, 842, 951, 1039, 1116, 1178], 
-                                                                                [600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 600, 569, 629, 673, 694, 702, 703, 694, 686, 672, 657, 642])
+liste_x_mass, liste_y_mass, liste_x_math, liste_y_math = verifier_taille_listes([427, 434, 434, 435, 436, 436, 433, 433, 434, 433, 430, 430, 433, 437, 442, 447, 453, 457, 463, 470, 476, 485, 496, 507, 517, 529, 540, 551, 564, 575, 584, 594, 609, 623, 635, 647, 660, 673, 686, 700, 712, 723, 734, 747, 760, 772, 786, 798, 810, 821, 832, 843, 853, 864, 873, 883, 901, 910, 919, 927, 936, 945, 954, 963, 973, 981, 991, 1002, 1015, 1026, 1037, 1049, 1062, 1075, 1087, 1101, 1115, 1128, 1142, 1156, 1171, 1186, 1199, 1210, 1221, 1234, 1247, 1260, 1273, 1288, 1299, 1313, 1326, 1340, 1352, 1364, 1376, 1388, 1400, 1410, 1420, 1429, 1436, 1445, 1454, 1462, 1470, 1480, 1490, 1501, 1512, 1522, 1531, 1539, 1545, 1550, 1552, 1552, 1552, 1553, 1554, 1554, 1553],
+                                                                                [883, 882, 883, 883, 883, 881, 876, 869, 864, 854, 839, 825, 813, 801, 789, 777, 765, 752, 742, 731, 722, 714, 708, 701, 693, 686, 680, 675, 672, 668, 663, 660, 659, 657, 653, 648, 644, 640, 635, 630, 624, 617, 611, 607, 602, 596, 591, 586, 581, 578, 574, 571, 566, 562, 559, 556, 555, 557, 561, 565, 571, 577, 582, 586, 590, 594, 598, 605, 611, 617, 623, 630, 638, 646, 653, 659, 665, 670, 675, 681, 687, 694, 701, 707, 711, 717, 723, 728, 732, 739, 743, 749, 755, 762, 768, 775, 783, 792, 801, 809, 818, 827, 835, 845, 854, 863, 872, 881, 891, 901, 912, 921, 930, 938, 944, 949, 952, 953, 955, 959, 965, 969, 974],
+                                                                                [1298, 1297, 1297, 1297, 1297, 1297, 1297, 1297, 1298, 1298, 1299, 1299, 1299, 1299, 1300, 1301, 1303, 1302, 1304, 1304, 1304, 1303, 1302, 1302, 1298, 1297, 1295, 1297, 1297, 1293, 1288, 1288, 1287, 1286, 1283, 1281, 1278, 1274, 1270, 1265, 1261, 1258, 1256, 1254, 1252, 1246, 1242, 1239, 1237, 1236, 1234, 1232, 1228, 1227, 1223, 1219, 1216, 1212, 1206, 1200, 1191, 1185, 1175, 1166, 1156, 1145, 1136, 1127, 1119, 1113, 1105, 1099, 1092, 1087, 1082, 1076, 1070, 1064, 1059, 1052, 1048, 1045, 1040, 1035, 1030, 1022, 1018, 1011, 989, 972, 957, 951, 941, 933, 923, 905, 898, 885, 871, 853, 836, 820, 807, 791, 776, 767, 751, 736, 720, 700, 681, 660, 640, 621, 605, 587, 575, 563, 553, 552, 552, 550, 550, 546, 546, 546, 546, 546, 546, 546], 
+                                                                                [631, 632, 635, 636, 637, 637, 637, 637, 637, 636, 630, 624, 619, 608, 595, 583, 573, 563, 553, 544, 534, 524, 515, 507, 500, 493, 489, 482, 476, 473, 472, 468, 465, 461, 456, 453, 453, 450, 444, 438, 434, 429, 424, 419, 412, 402, 393, 384, 373, 364, 357, 348, 343, 334, 328, 321, 314, 308, 305, 299, 296, 297, 297, 301, 305, 310, 315, 320, 326, 329, 332, 335, 341, 346, 353, 356, 361, 372, 383, 393, 403, 406, 409, 414, 421, 428, 437, 441, 431, 422, 416, 417, 423, 427, 434, 461, 481, 497, 507, 515, 523, 531, 538, 546, 554, 564, 571, 580, 591, 603, 611, 618, 625, 631, 635, 641, 644, 646, 646, 646, 646, 646, 646, 646, 646, 646, 644, 644, 644, 644])
 
 # passer des listes de x et y aux coordonnées !
 coord_mass, coord_math = listes_to_coord(liste_x_mass, liste_y_mass, liste_x_math, liste_y_math)
@@ -308,25 +305,8 @@ ax = fig.add_subplot(111, projection='3d')
 pts_espace = np.squeeze(pts_espace)
 print(pts_espace)
 
-#### Triche ####
-# enlever les 2 derniers points qui étaient incohérent
-'''
-pts_espace[0] = np.array(pts_espace[0][:-2])
-pts_espace[1] = np.array(pts_espace[1][:-2])
-pts_espace[2] = np.array(pts_espace[2][:-2])
-print('nouveau pts_espace sclicé ==> ', pts_espace)
-'''
-
-
-ax.scatter([0.82571429, 0.82533838 ,0.82606743,0.82660599 ,0.82686425, 0.82696286, 0.82697522, 0.82686436, 0.8262], 
- [-0.20429425 ,-0.20678857 ,-0.20195597,-0.19839938, -0.19669821, -0.19604953 ,-0.19596843, -0.19669824, -0.1987] ,
- [  -0.5257938 , -0.52540879 ,-0.52614231,-0.52664942 ,-0.52688222 ,-0.52696934,-0.52698019, -0.52688229, -0.5280 ])
-'''
 # Tracer le nuage de points
-ax.scatter(pts_espace[0], pts_espace[1] , -pts_espace[2])
-'''
-ax.plot([0.8275, 0.8275], [-0.19596843,-0.19596843],[-0.515, -0.53], color = 'red' )
-
+ax.scatter(pts_espace[2],pts_espace[0] , - pts_espace[1])
 print('x = ', pts_espace[0])
 print('y = ', pts_espace[1])
 print('z = ', pts_espace[2])
@@ -337,3 +317,25 @@ ax.set_zlabel('Z Label')
 
 # Afficher le graphique
 plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

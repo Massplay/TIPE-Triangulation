@@ -112,3 +112,17 @@ img_resized.save("image_compressed.jpg", quality=1)
 image_result = Image.open("D:/PrépaTSI/2eme annee/TIPE/Identification balle/image_compressed.jpg") 
 im_result = np.array(image_result) 
 cv2.imwrite('resultat_nettoyer.jpg', nettoyer_image(im_result))
+
+
+
+
+
+
+
+
+
+
+
+
+
+

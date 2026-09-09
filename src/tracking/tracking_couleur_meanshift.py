@@ -105,3 +105,28 @@ print('FPS = ', fps_tracking,'/ sur une duree de ', duree)
 print('masssssssssss')
 print('x = ', x)
 print('y = ', y)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

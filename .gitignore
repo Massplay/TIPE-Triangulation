@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Sorties des scripts (regenerees a l'execution)
+img1.png
+img5.png
+caliResult1.png
+caliResult2.png
+image_*.jpg
+resultat*.jpg
+
+# Cartes de rectification stereo : ~330 Mo, regenerees par calibration_stereo.py
+stereoMap.xml
+
+# Medias sources trop lourds pour Git (voir data/README.md)
+*.mp4
+*.mov
+*.avi
+*.MP4
+
+# Bureautique temporaire
+~$*
+.~lock.*#
+
+# OS / editeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.spyproject/
